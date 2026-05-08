@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"c:\\\\VCODE\" -Recurse -Force)",
+      "Bash(Select-Object -Property FullName, PSIsContainer)",
+      "Bash(Sort-Object FullName)",
+      "Bash(ConvertTo-Json)",
+      "Bash(Remove-Item \"c:\\\\VCODE\\\\backend\\\\backend\\\\WeatherForecast.cs\" -Force)",
+      "Bash(Remove-Item \"c:\\\\VCODE\\\\backend\\\\backend\\\\Controllers\\\\WeatherForecastController.cs\" -Force)",
+      "Bash(Write-Host \"Deleted placeholder files\")",
+      "PowerShell(mysql -u root -e \"UPDATE JussT.Users SET Role='Admin', IsApproved=1 WHERE Email='digaljustin099@gmail.com';\" 2>&1)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/xampp/**)",
+      "PowerShell(& \"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root -e \"UPDATE JussT.Users SET Role='Admin', IsApproved=1 WHERE Email='digaljustin099@gmail.com'; SELECT Id, Email, Role, IsApproved FROM JussT.Users WHERE Email='digaljustin099@gmail.com';\" 2>&1)",
+      "PowerShell(cd \"c:\\\\VCODE\\\\backend\\\\backend\"; dotnet build 2>&1 | Where-Object { $_ -match \"error\" } | Select-Object -First 15)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet ef *)",
+      "Bash(npx vite *)",
+      "Bash(Test-Path \"c:\\\\VCODE\\\\backend\\\\backend\\\\Controllers\\\\UsersController.cs\")"
+    ]
+  }
+}
