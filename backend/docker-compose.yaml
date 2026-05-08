@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+
+  # ── ASP.NET 9 Backend ───────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend          # folder containing your .sln / src/
+      dockerfile: ../docker/Dockerfile.backend
+    container_name: justtzyy-backend
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      # ── Add your real secrets here (or use a .env file) ──
+      - JWT__Secret=${JWT_SECRET}
+      - JWT__ExpiryHours=8
+      - Google__ClientId=${GOOGLE_CLIENT_ID}
+      - Google__ClientSecret=${GOOGLE_CLIENT_SECRET}
+      - ConnectionStrings__Default=${DB_CONNECTION_STRING}
+    ports:
+      - "8080:8080"               # accessible at localhost:8080
+    networks:
+      - justtzyy-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── React + JS Frontend ─────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend         # folder containing your React app
+      dockerfile: ../docker/Dockerfile.frontend
+    container_name: justtzyy-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"                   # accessible at localhost
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - justtzyy-net
+
+networks:
+  justtzyy-net:
+    driver: bridge

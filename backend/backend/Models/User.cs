@@ -7,8 +7,6 @@ public enum UserRole
     Admin,
     SiteManager,
     EquipmentOperator,
-    HRStaff,
-    SalesStaff,
     Pending
 }
 
